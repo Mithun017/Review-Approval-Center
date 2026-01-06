@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Approvers Directory</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-check-circle"></i>
+                <span>Approval Center</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="admin.html" class="nav-link active">Approvers Directory</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Approvers Directory</h1>
+                <p class="text-gray-500">Manage who can approve requests.</p>
+            </div>
+        </div>
+
+        <div class="data-table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Approval Limit</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="approversTableBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, collection, getDocs, signOut, auth } from './firebase-config.js';
+
+        // Logout Logic
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            await signOut(auth);
+            window.location.href = 'index.html';
+        });
+
+        // Load Approvers
+        async function loadApprovers() {
+            const tbody = document.getElementById('approversTableBody');
+            const snapshot = await getDocs(collection(db, 'approvers'));
+
+            if (snapshot.empty) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">No approvers found. Register a user with "Approver" role.</td></tr>';
+                return;
+            }
+
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <div class="stat-icon" style="width:32px;height:32px;font-size:1rem;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <strong>${data.displayName}</strong>
+                        </div>
+                    </td>
+                    <td>${data.department}</td>
+                    <td>${data.role}</td>
+                    <td>$${data.approvalLimit.toLocaleString()}</td>
+                    <td><span class="status-badge status-approved">Active</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        loadApprovers();
+    </script>
+</body>
+
+</html>

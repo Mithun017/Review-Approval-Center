@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Approval Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-check-circle"></i>
+                <span>Approval Center</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="new-request.html" class="nav-link">New Request</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1 id="welcomeMsg">Welcome back</h1>
+                <p class="text-gray-500">Here's what's happening with your requests.</p>
+            </div>
+            <a href="new-request.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i> New Request
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-content">
+                    <h3 id="statPending">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--success-color);"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-content">
+                    <h3 id="statApproved">0</h3>
+                    <p>Approved</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--danger-color);"><i class="fas fa-times-circle"></i></div>
+                <div class="stat-content">
+                    <h3 id="statRejected">0</h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approver Section (Hidden by default) -->
+        <div id="approverSection" class="hidden mb-4">
+            <h2><i class="fas fa-inbox"></i> Pending Your Approval</h2>
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Request</th>
+                            <th>Requestor</th>
+                            <th>Date</th>
+                            <th>Priority</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approverTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- My Requests Section -->
+        <div class="mb-4">
+            <h2><i class="fas fa-list"></i> My Requests</h2>
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Current Approver</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myRequestsTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Modal -->
+    <div id="approvalModal" class="modal hidden"
+        style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:100;">
+        <div class="auth-card" style="max-width:500px;margin:20px;">
+            <h3>Review Request</h3>
+            <div id="modalContent" class="mb-4"></div>
+            <div class="form-group">
+                <label>Comments</label>
+                <textarea id="approvalComment" rows="3" placeholder="Add a comment..."></textarea>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+                <button class="btn btn-outline"
+                    onclick="document.getElementById('approvalModal').classList.add('hidden')">Cancel</button>
+                <button id="btnReject" class="btn btn-danger">Reject</button>
+                <button id="btnApprove" class="btn btn-success">Approve</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
