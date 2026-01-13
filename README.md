@@ -2,7 +2,12 @@
 
 A modern, centralized web application for managing organizational approval workflows. This system streamlines the process of submitting, tracking, and approving requests such as budgets, documents, and leave applications.
 
-## 🚀 Features
+## 🚀 Live Demo
+**[Click here to view the Live App on Vercel](https://review-and-approval-center-dj5x9ew6r-mithuns-projects-36f7cd36.vercel.app)**
+
+---
+
+## ✨ Features
 
 ### For Employees (Requestors)
 - **Unified Submission**: Submit various request types (Budget, Document Review, Vacation, etc.) from a single portal.
@@ -25,64 +30,52 @@ A modern, centralized web application for managing organizational approval workf
 
 - **Frontend**: HTML5, CSS3 (Custom Design System), JavaScript (ES6 Modules)
 - **Backend**: Firebase Authentication & Firestore Database
-- **Hosting**: Static Web Hosting (GitHub Pages, Vercel, or Local Server)
+- **Hosting**: Vercel (Static Web Hosting)
 
 ---
 
-## ⚙️ Setup & Installation
+## ⚙️ How to Run Locally
 
 ### Prerequisites
-- A Google Firebase Project
-- Python (for local testing) or any web server
+- A Google Firebase Project (Configured in `firebase-config.js`)
+- VS Code (Recommended) OR Python
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/Mithun017/Review-Approval-Center.git
-cd Review-Approval-Center
-```
+### Option 1: VS Code Live Server (Easiest)
+1.  Open the project folder `Review-Approval-Center` in VS Code.
+2.  Right-click on `index.html`.
+3.  Select **"Open with Live Server"**.
+4.  The app will open in your browser automatically.
 
-### 2. Configure Firebase
-1.  Create a project at [Firebase Console](https://console.firebase.google.com/).
-2.  Enable **Authentication** (Email/Password).
-3.  Enable **Firestore Database** (Start in Test Mode).
-4.  Copy your web app configuration.
-5.  Open `firebase-config.js` and paste your credentials:
-    ```javascript
-    const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        // ...
-    };
+### Option 2: Python Server
+1.  Open your terminal/command prompt.
+2.  Navigate to the project folder:
+    ```bash
+    cd "path/to/Review-Approval-Center"
     ```
-
-### 3. Run Locally
-You can use Python's built-in server for testing:
-```bash
-python -m http.server 8000
-```
-Open your browser to: `http://localhost:8000`
+3.  Start the server:
+    ```bash
+    python -m http.server 8000
+    ```
+4.  Open your browser to: `http://localhost:8000`
 
 ---
 
-## 📖 Usage Guide
+## ☁️ How to Deploy to Vercel
 
-### 1. Registration
-- **Requestor**: Sign up with any email. Select Role: `Requestor`.
-- **Approver**: Sign up with any email. Select Role: `Approver`.
-  - *Note: For the approval flow to work, both users should ideally be in the same Department.*
+This project is optimized for Vercel deployment.
 
-### 2. Submitting a Request
-1.  Log in as a Requestor.
-2.  Click **New Request**.
-3.  Fill in details (Title, Type, Amount, Priority).
-4.  Submit.
-
-### 3. Approving a Request
-1.  Log in as an Approver (Manager).
-2.  Check the **Dashboard**.
-3.  Under "Pending Your Approval", click **Review**.
-4.  Add comments and click **Approve** or **Reject**.
+1.  **Install Vercel CLI** (if not installed):
+    ```bash
+    npm install -g vercel
+    ```
+2.  **Deploy**:
+    Run this command in the project root:
+    ```bash
+    vercel --prod
+    ```
+3.  **Follow the prompts**:
+    - Accept default settings (Directory: `./`).
+    - Vercel will detect it as a static site and deploy it.
 
 ---
 
